@@ -343,4 +343,8 @@ nav:
           - 11-2. 合意アルゴリズム（Raft）とデータ複製・一貫性モデル: cs-systems/11/11-2.md
           - 11-3. 分散データ処理と非同期連携（シャーディング・コンシステントハッシング・Saga）: cs-systems/11/11-3.md
           - 11-4. 信頼性工学・オブザーバビリティと全12部の総括: cs-systems/11/11-4.md
-      - 総合演習：実務ケーススタディ: cs-systems/synthesis-exercises.md
+      - 総合演習：実務ケーススタディ:
+          - 概要・横断マップ（全10問）: cs-systems/synthesis-exercises.md
+          - 編1 低レイヤ・実行時・メモリとOSの深部（第1〜4問）: cs-systems/synthesis/part1-lowlevel-os.md
+          - 編2 ストレージ・Webインフラ・トランザクションの整合性（第5〜7問）: cs-systems/synthesis/part2-storage-web.md
+          - 編3 現代のクラウド基盤・分散システム・防御と信頼性（第8〜10問）: cs-systems/synthesis/part3-cloud-distributed.md
