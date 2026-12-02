@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block extrahead %}
+  {{ super() }}
+  <meta name="robots" content="noindex, nofollow, noarchive">
+{% endblock %}
+
+{% block announce %}
+  <span class="personal-note-banner">
+    <strong>個人の学習ノート</strong>：備忘録として整理したものであり、正確性・最新性は保証していません。出典としての参照・引用はご遠慮ください。
+  </span>
+{% endblock %}

@@ -249,3 +249,134 @@
     display: none;
   }
 }
+
+/* 上部アナウンスバー（個人の学習ノートである旨の常時表示） */
+.md-banner {
+  font-size: 0.74rem;
+  line-height: 1.5;
+}
+
+.md-banner__inner {
+  margin: 0.35rem auto;
+  text-align: center;
+}
+
+.personal-note-banner strong {
+  font-weight: 700;
+}
+
+[data-md-color-scheme="slate"] .md-banner {
+  background-color: #181715;
+  color: #d5d1c8;
+  border-bottom: 1px solid rgba(201, 157, 102, 0.25);
+}
+
+/* 初回訪問時の確認モーダル（ワンクッション） */
+html.has-notice-gate {
+  overflow: hidden;
+}
+
+.notice-gate-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background-color: rgba(15, 23, 42, 0.62);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.notice-gate-dialog {
+  width: 100%;
+  max-width: 30rem;
+  padding: 1.5rem 1.65rem 1.35rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(99, 102, 241, 0.28);
+  background-color: var(--md-default-bg-color, #ffffff);
+  color: var(--md-default-fg-color, #1e293b);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.28);
+}
+
+[data-md-color-scheme="slate"] .notice-gate-dialog {
+  border-color: rgba(201, 157, 102, 0.35);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+}
+
+.notice-gate-badge {
+  margin: 0 0 0.35rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--md-primary-fg-color, #4051b5);
+}
+
+[data-md-color-scheme="slate"] .notice-gate-badge {
+  color: #c99d66;
+}
+
+.notice-gate-title {
+  margin: 0 0 0.7rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.notice-gate-text {
+  margin: 0 0 0.65rem;
+  font-size: 0.85rem;
+  line-height: 1.65;
+}
+
+.notice-gate-list {
+  margin: 0 0 1.15rem;
+  padding-left: 1.2rem;
+  font-size: 0.82rem;
+  line-height: 1.65;
+  opacity: 0.92;
+}
+
+.notice-gate-list li + li {
+  margin-top: 0.3rem;
+}
+
+.notice-gate-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.notice-gate-btn {
+  padding: 0.55rem 1.2rem;
+  border: none;
+  border-radius: 0.3rem;
+  background-color: var(--md-primary-fg-color, #4051b5);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.notice-gate-btn:hover {
+  opacity: 0.9;
+}
+
+.notice-gate-btn:focus-visible {
+  outline: 2px solid var(--md-accent-fg-color, #6366f1);
+  outline-offset: 2px;
+}
+
+[data-md-color-scheme="slate"] .notice-gate-btn {
+  background-color: #c99d66;
+  color: #1f1e1c;
+}
+
+.notice-gate-footnote {
+  margin: 0.75rem 0 0;
+  font-size: 0.72rem;
+  opacity: 0.68;
+  text-align: right;
+}
