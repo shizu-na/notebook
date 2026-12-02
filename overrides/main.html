@@ -3,6 +3,15 @@
 {% block extrahead %}
   {{ super() }}
   <meta name="robots" content="noindex, nofollow, noarchive">
+  <script>
+    try {
+      if (localStorage.getItem("notebook_passphrase_gate_v1") !== "1") {
+        document.documentElement.classList.add("has-notice-gate");
+      }
+    } catch (_) {
+      document.documentElement.classList.add("has-notice-gate");
+    }
+  </script>
 {% endblock %}
 
 {% block announce %}
