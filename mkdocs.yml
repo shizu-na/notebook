@@ -159,12 +159,16 @@ nav:
           - 0-8. 回帰分析（最小二乗法の幾何学とモデルの限界）: finance-law-math/0/0-8.md
           - 0-9. 数理最適化（線形計画法・ラグランジュ乗数法・KKT条件）: finance-law-math/0/0-9.md
           - 0-10. モンテカルロ・シミュレーションとブートストラップ法: finance-law-math/0/0-10.md
+          - 0-11. ベイズ統計の基礎（共役事前分布・事後予測・縮小推定）: finance-law-math/0/0-11.md
+          - 0-12. 分類モデル（ロジスティック回帰・ROC/AUC）とモデル選択（AIC/BIC・交差検証）: finance-law-math/0/0-12.md
       - 第1部 経済と市場の仕組み:
           - 1-1. 消費者行動・生産者行動と市場均衡（ミクロ経済学）: finance-law-math/1/1-1.md
           - 1-2. 市場の失敗と情報の非対称性: finance-law-math/1/1-2.md
           - 1-3. マクロ経済と金利・物価の決定: finance-law-math/1/1-3.md
           - 1-4. 外国為替と国際金融: finance-law-math/1/1-4.md
           - 1-5. 金融システムと証券市場の構造: finance-law-math/1/1-5.md
+          - 1-6. オークション理論と契約・メカニズムデザイン（勝者の呪い・スクリーニング）: finance-law-math/1/1-6.md
+          - 1-7. 財政の持続可能性と非伝統的金融政策（ドーマー条件・QE/YCC/QT・中銀BS）: finance-law-math/1/1-7.md
       - 第2部 会計と複式簿記の構造:
           - 2-1. 複式簿記の原理・簿記一巡と代数構造: finance-law-math/2/2-1.md
           - 2-2. 決済・債権・商品売買の会計（2027年新基準対応）: finance-law-math/2/2-2.md
@@ -173,6 +177,9 @@ nav:
           - 2-5. 発生主義・決算整理・引当金・税効果会計: finance-law-math/2/2-5.md
           - 2-6. キャッシュ・フロー計算書と財務分析: finance-law-math/2/2-6.md
           - 2-7. 連結会計・外貨建取引と企業結合: finance-law-math/2/2-7.md
+          - 2-8. 管理会計と意思決定（埋没原価・機会費用・限界利益・ROICツリー）: finance-law-math/2/2-8.md
+          - 2-9. 不正会計（粉飾決算）の手口と財務異常検知・会計監査: finance-law-math/2/2-9.md
+          - 2-10. 金融機関（銀行・保険会社）の財務諸表の読み方: finance-law-math/2/2-10.md
       - 第3部 法学の基礎:
           - 3-1. 法体系・民法総則・権利義務の構造: finance-law-math/3/3-1.md
           - 3-2. 契約・債権債務と債務不履行・不法行為: finance-law-math/3/3-2.md
