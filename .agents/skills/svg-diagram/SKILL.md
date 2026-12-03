@@ -34,9 +34,11 @@ description: >-
 1. **サイズとレスポンシブ指定：**
    * `<figure style="text-align: center; margin: 1.5em 0;">` で囲み、`<svg viewBox="0 0 W H" width="100%" style="max-width: 580px; height: auto; font-family: system-ui, -apple-system, sans-serif;" role="img" aria-label="図の概要">` を基本にする（横幅 `W` は 560〜640 程度が読みやすい）。
    * 図キャプションは `<figcaption style="font-size: 0.88em; opacity: 0.85;">図X-Y-N：...</figcaption>` で統一し、本文からの参照番号と一致させる。
-2. **文字と線の重なり防止：**
+2. **文字と線の重なり・途中切れ防止（テキスト幅の事前検算）：**
    * `<text>` の折り返し行の字下げに先頭半角スペースを使わず、`x` 座標を明示的に指定する。
    * 矢印や破線がテキストを横切らないよう、線を分割するかラベル用の余白帯を確保する。
+   * 全角1文字 `≈ font-size × 1.0`・半角1文字 `≈ font-size × 0.6` でテキスト描画幅を見積もり、ボックス枠・プロット端・隣接する直線／縦線と干渉したり途中で切れたりしないことを Python で確認する。
+   * 図の中に本文で未説明の略語・未記載の数値を先出ししない。
    * `<marker id="...">` の `id` は同一ページ内の他 SVG と衝突しないよう、節番号や用途の接頭辞（例：`arr-06-ooo`）を付ける。
 3. **XML エスケープとリスト内配置：**
    * `<text>` 内の `<`・`>`・`&` は必ず `&lt;`・`&gt;`・`&amp;` へエスケープする。
