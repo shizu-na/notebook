@@ -149,3 +149,17 @@ body .md-typeset blockquote {
   .md-typeset .desk-intro h1 {font-size:1.65rem}
   .md-typeset .desk-figure {padding-inline:0}
 }
+
+.bit-lab fieldset {border:0;min-width:0;padding:0;margin:1.5em auto;max-width:22rem;text-align:center}
+.bit-lab legend {margin:auto;font-size:.76rem}
+.bit-buttons,.bit-actions {display:flex;gap:.5rem;justify-content:center}
+.bit-lab button {
+  padding:.4rem .6rem;white-space:pre-line;cursor:pointer;
+  font-size:.75rem;border:1px solid var(--note-muted);border-radius:7px;
+}
+.bit-buttons button {flex:1;padding-inline:0;line-height:1.7}
+.bit-buttons [aria-pressed="true"] {
+  background:var(--note-pen);border-color:var(--note-pen);color:var(--note-paper);
+}
+.bit-lab output {display:block;margin:.6rem auto;min-height:1.8em;font-weight:bold}
+.bit-actions button {color:var(--note-pen);border-color:var(--note-pen)}

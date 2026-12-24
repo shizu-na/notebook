@@ -2,9 +2,11 @@
 
 {% block extrahead %}
   {{ super() }}
-  {% if page and page.file.src_uri in ["index.md", "cs-systems/0/0-1.md"] %}
+  {% if page and page.file.src_uri in ["index.md", "cs-systems/0/0-1.md", "cs-systems/0/0-2.md", "cs-systems/0/0-3.md", "cs-systems/0/0-4.md"] %}
     <link rel="stylesheet" href="{{ 'stylesheets/desk.css' | url }}">
     {% if page.file.src_uri == "cs-systems/0/0-1.md" %}
+      <script defer src="{{ 'javascripts/bit-lab.js' | url }}"></script>
+    {% elif page.file.src_uri == "cs-systems/0/0-2.md" %}
       <script defer src="{{ 'javascripts/bit-clock.js' | url }}"></script>
     {% endif %}
   {% endif %}
