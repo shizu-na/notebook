@@ -5,17 +5,17 @@ docs/ 以下の Markdown ファイルの表記ゆれ修正・リスト整形・�
 
 使い方（リポジトリのルートで実行）:
     python scripts/fix_md.py              # 全テーマの自動修正 ＋ 構文チェック
-    python scripts/fix_md.py iitaka       # 指定したテーマだけ実行
+    python scripts/fix_md.py seeing-4d       # 指定したテーマだけ実行
     python scripts/fix_md.py --check-only # ファイルを書き換えずにチェックだけ行う
 
 自動修正する内容:
-  1. \boldsymbol → \mathbf への一括置換
-  2. \xleftrightarrow{...} → \overset{...}{\longleftrightarrow} への一括置換
-  3. 独立行のディスプレイ数式 $$...$$ の前後に空行がない場合、空行を挿入（引用ブロック `> ` 内にも対応）
-  4. 箇条書き（`* ` や `1. `）の直前の行が非空行でリスト項目でない場合や、インデントされた段落の直後に
+  1. \xleftrightarrow{...} → \overset{...}{\longleftrightarrow} への一括置換
+  2. 独立行のディスプレイ数式 $$...$$ の前後に空行がない場合、空行を挿入（引用ブロック `> ` 内にも対応）
+  3. 箇条書き（`* ` や `1. `）の直前の行が非空行でリスト項目でない場合や、インデントされた段落の直後に
      別レベルのリスト項目が続くことで Python-Markdown がリストとして認識できない箇所に自動で空行を補完
 
 警告（チェック）する内容:
+  - \boldsymbol は対象の記号によって意味が変わるため検出のみ行う
   - 1行の中で太字記号 `**` の個数が奇数（片割れ・閉じ忘れ）になっている箇所を行番号付きで表示
 """
 
@@ -161,9 +161,9 @@ def process_file(path: Path, check_only: bool = False) -> tuple[int, int, int, i
     if not original:
         return 0, 0, 0, 0, []
 
-    # 1. \boldsymbol -> \mathbf
+    # 太字のギリシャ文字などは \mathbf への置換で意味が変わり得る。
     bs_count = len(re.findall(r"\\boldsymbol\b", original))
-    updated = re.sub(r"\\boldsymbol\b", r"\\mathbf", original)
+    updated = original
 
     # 2. \xleftrightarrow{...} -> \overset{...}{\longleftrightarrow}
     updated, xlra_count = re.subn(
@@ -206,16 +206,17 @@ def main() -> None:
         )
         rel = md_path.relative_to(ROOT_DIR).as_posix()
 
-        if bs_count or xlra_count or math_blank_count or list_blank_count:
-            modified_files += 1
+        if bs_count:
             total_bs += bs_count
+            print(f"  [要確認: 数式の太字] {rel}  {bs_count}箇所（自動置換なし）")
+
+        if xlra_count or math_blank_count or list_blank_count:
+            modified_files += 1
             total_xlra += xlra_count
             total_math_blanks += math_blank_count
             total_list_blanks += list_blank_count
             action = "検出" if args.check_only else "修正"
             details = []
-            if bs_count:
-                details.append(f"\\boldsymbol→\\mathbf: {bs_count}箇所")
             if xlra_count:
                 details.append(f"\\xleftrightarrow置換: {xlra_count}箇所")
             if math_blank_count:
@@ -233,7 +234,7 @@ def main() -> None:
     print("-" * 60)
     print(
         f"完了: 対象 {len(files)} ファイル / "
-        f"修正 {modified_files} ファイル (\\boldsymbol置換 {total_bs}件, \\xleftrightarrow置換 {total_xlra}件, "
+        f"修正 {modified_files} ファイル (\\boldsymbol要確認 {total_bs}件, \\xleftrightarrow置換 {total_xlra}件, "
         f"$$空行補完 {total_math_blanks}件, リスト空行補完 {total_list_blanks}件) / "
         f"太字(`**`)片割れ警告 {total_warnings}件"
     )

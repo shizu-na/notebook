@@ -2,6 +2,12 @@
 
 {% block extrahead %}
   {{ super() }}
+  {% if page and page.file.src_uri in ["index.md", "cs-systems/0/0-1.md"] %}
+    <link rel="stylesheet" href="{{ 'stylesheets/desk.css' | url }}">
+    {% if page.file.src_uri == "cs-systems/0/0-1.md" %}
+      <script defer src="{{ 'javascripts/bit-clock.js' | url }}"></script>
+    {% endif %}
+  {% endif %}
   <meta name="robots" content="noindex, nofollow, noarchive">
   <script>
     try {

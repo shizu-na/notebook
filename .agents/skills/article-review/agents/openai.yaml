@@ -1,0 +1,4 @@
+interface:
+  display_name: "記事の内容レビュー"
+  short_description: "既存記事の理解の流れと根拠、改稿で抜け落ちた論点を確認します"
+  default_prompt: "$article-review でこの記事の内容と説明の飛躍を確認してください。"

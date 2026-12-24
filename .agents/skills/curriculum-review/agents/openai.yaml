@@ -1,0 +1,4 @@
+interface:
+  display_name: "学習順序と目次のレビュー"
+  short_description: "節をまたぐ前提知識と相互参照、公開対象の整合性を確認します"
+  default_prompt: "$curriculum-review でこのテーマの学習順序と節間の整合を確認してください。"
