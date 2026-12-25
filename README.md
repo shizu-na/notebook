@@ -52,7 +52,7 @@ WORKFLOW.md            読者の指摘への対応・分担と引き継ぎ
 
 ### 1. 読者の指摘・記事の改稿・検証
 
-[作業ガイド](WORKFLOW.md) に、小さな指摘の直し方、モデルを手動で切り替える場合の引き継ぎ、検査コマンドをまとめています。AI の種類を問わず、まずこのファイルと [AGENTS.md](AGENTS.md) を参照できます。
+[作業ガイド](WORKFLOW.md) に、小さな指摘の直し方、連続して改稿する手順、途中で区切る場合の引き継ぎ、検査コマンドをまとめています。AI の種類を問わず、まずこのファイルと [AGENTS.md](AGENTS.md) を参照できます。
 
 ```bash
 python scripts/notebook.py check cs-systems/0/0-13.md
