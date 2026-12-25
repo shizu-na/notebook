@@ -141,7 +141,7 @@ body .md-typeset blockquote {
   .desk-grid {grid-template-columns:1fr;gap:.75rem}
   .md-typeset {font-size:.8rem}
   .md-typeset .desk-lesson + h2 {font-size:min(1.2rem,6vw)}
-  .md-typeset .desk-lesson + h2:is([id="0-5"],[id="0-6"],[id="0-7"],[id="0-8"]) {word-break:normal}
+  .md-typeset .desk-lesson + h2:is([id="0-5"],[id="0-6"],[id="0-7"],[id="0-8"],[id="0-9"],[id="0-10"],[id="0-11"]) {word-break:normal}
   .md-typeset h3 {font-size:1.05rem}
   .desk-topic {padding:1rem}
   .desk-topic svg {width:2.35rem;height:2.35rem}
@@ -208,4 +208,16 @@ body:has(.desk-hub) :is(.sidebar-toggle-toc,.md-sidebar--secondary) {display:non
   .desk-hub .desk-label {letter-spacing:.025em}
   .md-content__inner:has(.desk-hub) {padding-top:.25rem}
   .md-typeset .hub-part > ul > li > a {font-size:.75rem}
+}
+
+.cycle-lab .desk-control {margin-top:.7rem}
+.cycle-lab input {vertical-align:middle}
+.cycle-lab output {display:block;font-size:.76rem;color:var(--note-ink);margin-top:.5em}
+.cycle-lab output:empty {display:none}
+
+/* Anchor MathJax's off-screen accessibility layer to its own formula. */
+.md-typeset:has(.desk-lesson + :is([id="0-9"],[id="0-10"],[id="0-11"])) mjx-assistive-mml {
+  left:0;
+  top:0;
+  max-width:100%;
 }
