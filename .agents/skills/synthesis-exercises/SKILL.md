@@ -85,11 +85,11 @@ description: >-
 2. **自動整形と厳格ビルド**
 
    ```bash
-   python scripts/fix_md.py docs/<テーマ>/synthesis-exercises.md docs/<テーマ>/synthesis docs/<テーマ>/index.md
-   python -m mkdocs build --strict
+   python scripts/notebook.py fix docs/<テーマ>/synthesis-exercises.md docs/<テーマ>/synthesis docs/<テーマ>/index.md
+   python scripts/notebook.py verify docs/<テーマ>/synthesis-exercises.md docs/<テーマ>/synthesis docs/<テーマ>/index.md
    ```
 
-   * `fix_md.py` で太字（`**`）片割れ警告が 0 件であること、改行コードが LF であることを確認する。
+   * `notebook.py fix` で太字（`**`）片割れ警告が 0 件であること、改行コードが LF であることを確認する。
    * `mkdocs build --strict` が警告・エラー 0 件で完了することを確認する。
 3. **生成 HTML の確認**
    * `site/<テーマ>/synthesis-exercises/index.html` および `site/<テーマ>/synthesis/*/index.html` について、未変換の `**` が 0 件、数式内の `>` 混入が 0 件、`<details>` の開閉数が「問題数 × 2」と一致し、SVG が妥当な XML であることを確認する。

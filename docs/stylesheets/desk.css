@@ -216,8 +216,9 @@ body:has(.desk-hub) :is(.sidebar-toggle-toc,.md-sidebar--secondary) {display:non
 :is(.cycle-lab,.memory-lab) output:empty {display:none}
 
 /* Anchor MathJax's off-screen accessibility layer to its own formula. */
-.md-typeset:has(.desk-lesson + :is([id="0-9"],[id="0-10"],[id="0-11"],[id="0-12"],[id="0-13"],[id="0-14"])) mjx-assistive-mml {
-  left:0;
-  top:0;
+.md-typeset:has(.desk-lesson) mjx-assistive-mml {
+  left:0 !important;
+  top:0 !important;
+  width:1px !important;
   max-width:100%;
 }

@@ -3,6 +3,7 @@ site/
 
 # merge_md.py の出力
 output/
+.work/
 
 # Python
 __pycache__/

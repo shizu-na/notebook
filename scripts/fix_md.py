@@ -156,14 +156,44 @@ def find_unmatched_bold_lines(text: str) -> list[tuple[int, str]]:
     return warnings
 
 
+def protect_code(text: str):
+    """Keep fenced examples and inline literals opaque, preserving line numbers."""
+    parts = []
+    fence = None
+    prefix = "\0NOTE"
+    while prefix in text:
+        prefix += "_"
+
+    def hide(value):
+        parts.append(value)
+        return f"{prefix}{len(parts)}\0"
+
+    output = []
+    for line in text.split("\n"):
+        marker = re.match(r"^\s*(?:>\s*)*(`{3,}|~{3,})(.*)$", line)
+        if fence or marker:
+            if not fence:
+                fence = marker[1]
+            elif marker and marker[1].startswith(fence) and not marker[2].strip():
+                fence = None
+            output.append(hide(line))
+        else:
+            output.append(re.sub(r"(`+).*?\1", lambda m: hide(m[0]), line))
+
+    def restore(value):
+        return re.sub(prefix + r"(\d+)\0", lambda m: parts[int(m[1]) - 1], value)
+
+    return "\n".join(output), restore
+
+
 def process_file(path: Path, check_only: bool = False) -> tuple[int, int, int, int, list[tuple[int, str]]]:
     original = path.read_text(encoding="utf-8")
     if not original:
         return 0, 0, 0, 0, []
 
     # 太字のギリシャ文字などは \mathbf への置換で意味が変わり得る。
-    bs_count = len(re.findall(r"\\boldsymbol\b", original))
-    updated = original
+    updated, restore = protect_code(original)
+    bs_count = len(re.findall(r"\\boldsymbol\b", updated))
 
     # 2. \xleftrightarrow{...} -> \overset{...}{\longleftrightarrow}
     updated, xlra_count = re.subn(
@@ -178,8 +208,9 @@ def process_file(path: Path, check_only: bool = False) -> tuple[int, int, int, i
     # 4. リスト項目直前の空行確保
     updated, list_blank_count = ensure_blank_lines_before_lists(updated)
 
-    if not check_only and updated != original:
-        path.write_text(updated, encoding="utf-8", newline="\n")
+    result = restore(updated)
+    if not check_only and (result != original or b"\r" in path.read_bytes()):
+        path.write_text(result, encoding="utf-8", newline="\n")
 
     # 5. ** の片割れチェック
     warnings = find_unmatched_bold_lines(updated)

@@ -42,12 +42,6 @@ description: >-
 
 ## 3. 作図後の検証
 
-保存後、以下のコマンドで対象ファイルのすべての `<svg>` が妥当な XML であり、図番号に欠番・重複がないことを確認します。
-
-```bash
-python -c "import pathlib, re, xml.etree.ElementTree as ET; t=pathlib.Path('<対象ファイル>').read_text(encoding='utf-8'); svgs=re.findall(r'<svg[\s\S]*?</svg>', t); [ET.fromstring(s) for s in svgs]; print('valid SVGs:', len(svgs))"
-```
-
-あわせて `python -m mkdocs build --strict` を実行し、生成 HTML で図が崩れていないことを確認します。
+[公開前検証](../publish-check/SKILL.md) の `python scripts/notebook.py verify <対象パス> --browser` で XML、図注と参照、文字の位置を検査します。
 
 XML の検査後、生成ページでも画面幅 360・768・1280px を目安に両配色を確認します。図中文字の切れ、矢印の向き、軸・単位・数値と本文の一致を確かめます。操作できる図は初期値、端点、リセット、キーボード、静止状態も検証し、計算結果と読み上げ内容を照合します。実寸で未確認の項目は明記します。
