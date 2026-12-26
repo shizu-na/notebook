@@ -141,7 +141,7 @@ body .md-typeset blockquote {
   .desk-grid {grid-template-columns:1fr;gap:.75rem}
   .md-typeset {font-size:.8rem}
   .md-typeset .desk-lesson + h2 {font-size:min(1.2rem,6vw)}
-  .md-typeset .desk-lesson + h2:is([id="0-5"],[id="0-6"],[id="0-7"],[id="0-8"],[id="0-9"],[id="0-10"],[id="0-11"],[id="0-12"],[id="0-13"],[id="0-14"],[id^="1-"]) {word-break:normal}
+  .md-typeset .desk-lesson + h2:is([id="0-5"],[id="0-6"],[id="0-7"],[id="0-8"],[id="0-9"],[id="0-10"],[id="0-11"],[id="0-12"],[id="0-13"],[id="0-14"],[id^="1-"],[id^="2-"]) {word-break:normal}
   .md-typeset h3 {font-size:1.05rem}
   .desk-topic {padding:1rem}
   .desk-topic svg {width:2.35rem;height:2.35rem}
