@@ -82,10 +82,32 @@
     return frames;
   }
 
+  function race(serial) {
+    const local = ["未読", "未読"];
+    let count = 0;
+    const frames = [];
+    function record(message) {
+      frames.push({rows: [["共有値", count], ["A の書く値", local[0]], ["B の書く値", local[1]]], message});
+    }
+    record("二人が各 1 件を加算します。最後に残る値を予想します。");
+    for (const i of (serial ? [0, 0, 1, 1] : [0, 1, 0, 1])) {
+      const name = i ? "B" : "A";
+      if (local[i] === "未読") {
+        local[i] = count + 1;
+        record(name + " が " + count + " を読み、手元で 1 を足します。");
+      } else {
+        count = local[i];
+        record(name + " が " + count + " を書きます。" +
+          (i ? (serial ? "両方の予約が残りました。" : "A と同じ値を上書きしました。") : ""));
+      }
+    }
+    return frames;
+  }
+
   function mount(root) {
     if (root.childElementCount) return;
     const type = root.dataset.trace;
-    const build = {lr, gc, clock}[type];
+    const build = {lr, gc, clock, race}[type];
     let step = 0, barrier = false;
     const controls = document.createElement("div");
     controls.className = "desk-control";
@@ -103,14 +125,14 @@
     const previous = button("戻る", () => { step--; show(); });
     const next = button("次へ", () => { step++; show(); });
     button("最初から", () => { step = 0; barrier = false; show(); });
-    const toggle = type === "gc" && button("", () => { barrier = !barrier; show(); });
+    const toggle = (type === "gc" || type === "race") && button("", () => { barrier = !barrier; show(); });
     function show() {
       const frames = build(barrier);
       const {rows, message} = frames[step];
       previous.disabled = step === 0;
       next.disabled = step === frames.length - 1;
       if (toggle) {
-        toggle.textContent = "挿入時のバリア　" + (barrier ? "あり" : "なし");
+        toggle.textContent = (type === "race" ? "直列実行　" : "挿入時のバリア　") + (barrier ? "あり" : "なし");
         toggle.setAttribute("aria-pressed", String(barrier));
       }
       display.replaceChildren();
@@ -119,7 +141,7 @@
       display.append(title);
       for (const [key, value] of rows) {
         const row = document.createElement("div");
-        if (/^(ACTION|GOTO\[|針|C の色)/.test(key)) row.className = "trace-focus";
+        if (/^(ACTION|GOTO\[|針|共有値|C の色)/.test(key)) row.className = "trace-focus";
         const label = document.createElement("span");
         label.textContent = key;
         const data = document.createElement("b");
