@@ -222,3 +222,31 @@ body:has(.desk-hub) :is(.sidebar-toggle-toc,.md-sidebar--secondary) {display:non
   width:1px !important;
   max-width:100%;
 }
+
+/* Step-by-step examples for parsing and memory management */
+[data-trace] {
+  max-width: 27rem;
+  margin: 1.4em auto;
+  padding: .85rem;
+  border: 1px solid var(--note-rule);
+  border-radius: .5rem;
+  background: var(--note-surface);
+  color: var(--note-ink);
+  font-size: .78rem;
+}
+[data-trace] [role="status"] > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .2em .7em;
+  justify-content: space-between;
+  padding: .38em .5em;
+  border-bottom: 1px solid var(--note-rule);
+  font-variant-numeric: tabular-nums;
+}
+[data-trace] .trace-focus {
+  border-left: 3px solid var(--note-compare);
+  color: var(--note-compare);
+}
+[data-trace] [role="status"] p {min-height: 3.4em}
+[data-trace] button:disabled {color: var(--note-muted); cursor: default; border-style: dashed}
+[data-trace] button:focus-visible {outline: 2px solid var(--note-pen); outline-offset: 2px}
